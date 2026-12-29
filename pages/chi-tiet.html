@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Giúp trang tự co giãn vừa màn hình điện thoại và máy tính -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đấu Phá Thương Khung 3D — Review chi tiết | Huyền Giới 3D</title>
+
+    <!-- Nạp Tailwind CSS qua CDN (chỉ hỗ trợ giao diện, không có JS xử lý logic) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Dùng "../" để lùi từ thư mục pages/ ra ngoài rồi đi vào assets/ -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <!-- Logo nhỏ hiển thị trên tab trình duyệt -->
+    <link rel="icon" type="image/png" href="../assets/images/logo.png">
+</head>
+
+<body class="bg-[#0B0F19] text-slate-100 antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== 1. HEADER: THANH ĐIỀU HƯỚNG ==================== -->
+    <header class="sticky top-0 z-50 bg-[#0B0F19]/95 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2.5 sm:gap-x-6 gap-y-2 py-2.5 sm:py-3 md:h-[72px] md:py-0">
+
+                <!-- (A) Logo & tên thương hiệu (lùi ra trang chủ ../index.html) -->
+                <a href="../index.html" class="flex items-center gap-2 sm:gap-2.5 shrink-0 group">
+                    <img src="../assets/images/logo.png" alt="Logo Huyền Giới 3D" class="w-8 h-8 sm:w-10 sm:h-10 object-contain transition-transform duration-300 group-hover:scale-105">
+                    <span class="font-display text-sm sm:text-lg font-bold tracking-wide text-[#F59E0B] uppercase whitespace-nowrap">
+                        Huyền Giới 3D
+                    </span>
+                </a>
+
+                <!-- (B) Ô tìm kiếm & Icon hồ sơ -->
+                <div class="flex items-center justify-end gap-2 sm:gap-3 flex-1 min-w-0 md:flex-initial md:order-3">
+                    <!-- .search-box kết hợp CSS trong style.css để tự mở bảng gợi ý không cần JS -->
+                    <div class="search-box relative flex-1 min-w-0 md:flex-initial">
+                        <!-- Đang ở trong pages/ nên gọi thẳng the-loai.html (không cần pages/ phía trước) -->
+                        <form action="the-loai.html" method="get" class="relative flex items-center">
+                            <input
+                                type="text"
+                                name="q"
+                                autocomplete="off"
+                                placeholder="Tìm phim, thể loại..."
+                                aria-label="Tìm phim, thể loại"
+                                class="w-full sm:w-52 lg:w-60 h-9 sm:h-10 pl-3 pr-7 sm:pl-3.5 sm:pr-9 rounded-full bg-[#131A2A] border border-slate-700/70 text-xs sm:text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#06B6D4] transition-colors">
+                            <button type="submit" aria-label="Tìm kiếm" class="absolute right-2 sm:right-2.5 text-slate-300 hover:text-[#06B6D4] transition-colors p-0.5">
+                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+                                </svg>
+                            </button>
+                        </form>
+
+                        <!-- Bảng gợi ý 10 phim (CSS thuần: :focus-within / :hover) -->
+                        <div class="search-dropdown absolute right-0 top-full pt-2 w-72 max-w-[calc(100vw-2rem)] z-50">
+                            <div class="max-h-80 overflow-y-auto rounded-xl border border-white/10 bg-[#111827] shadow-2xl divide-y divide-white/5">
+
+                                <a href="chi-tiet.html" class="flex items-center gap-3 p-2.5 hover:bg-white/5 transition-colors">
+                                    <img src="../assets/images/poster-pham-nhan.png" alt="Phàm Nhân Tu Tiên 3D" class="w-10 h-14 object-cover object-top rounded shrink-0">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Phàm Nhân Tu Tiên 3D</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.6</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-[#06B6D4]/15 text-[#06B6D4] text-[10px] font-semibold">Tiên hiệp</span>
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <a href="chi-tiet.html" class="flex items-center gap-3 p-2.5 hover:bg-white/5 transition-colors">
+                                    <img src="../assets/images/poster-tien-nghich.png" alt="Tiên Nghịch 3D" class="w-10 h-14 object-cover object-top rounded shrink-0">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Tiên Nghịch 3D</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.5</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-[#06B6D4]/15 text-[#06B6D4] text-[10px] font-semibold">Tiên hiệp</span>
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <a href="chi-tiet.html" class="flex items-center gap-3 p-2.5 hover:bg-white/5 transition-colors">
+                                    <img src="../assets/images/poster-dau-pha.png" alt="Đấu Phá Thương Khung" class="w-10 h-14 object-cover object-top rounded shrink-0">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Đấu Phá Thương Khung</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.4</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-[#06B6D4]/15 text-[#06B6D4] text-[10px] font-semibold">Huyền huyễn</span>
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <a href="chi-tiet.html" class="flex items-center gap-3 p-2.5 hover:bg-white/5 transition-colors">
+                                    <img src="../assets/images/banner-thuong-nguyen-do.png" alt="Thương Nguyên Đồ" class="w-10 h-14 object-cover object-top rounded shrink-0">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Thương Nguyên Đồ</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.4</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-[#06B6D4]/15 text-[#06B6D4] text-[10px] font-semibold">Huyền huyễn</span>
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <a href="chi-tiet.html" class="flex items-center gap-3 p-2.5 hover:bg-white/5 transition-colors">
+                                    <img src="../assets/images/poster-thon-phe.png" alt="Thôn Phệ Tinh Không" class="w-10 h-14 object-cover object-top rounded shrink-0">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Thôn Phệ Tinh Không</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.3</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-[#06B6D4]/15 text-[#06B6D4] text-[10px] font-semibold">Khoa huyễn</span>
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <a href="chi-tiet.html" class="flex items-center gap-3 p-2.5 hover:bg-white/5 transition-colors">
+                                    <img src="../assets/images/poster-the-gioi-hoan-my.png" alt="Thế Giới Hoàn Mỹ" class="w-10 h-14 object-cover object-top rounded shrink-0">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Thế Giới Hoàn Mỹ</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.2</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-[#06B6D4]/15 text-[#06B6D4] text-[10px] font-semibold">Cổ đại</span>
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <a href="chi-tiet.html" class="flex items-center gap-3 p-2.5 hover:bg-white/5 transition-colors">
+                                    <img src="../assets/images/banner-kiem-lai.png" alt="Kiếm Lai 3D" class="w-10 h-14 object-cover object-top rounded shrink-0">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Kiếm Lai 3D</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.1</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-[#06B6D4]/15 text-[#06B6D4] text-[10px] font-semibold">Kiếm hiệp</span>
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <!-- Mục Thần Ký: file ảnh đuôi -ki.png, file trang HTML đuôi -ky.html -->
+                                <a href="chi-tiet.html" class="flex items-center gap-3 p-2.5 hover:bg-white/5 transition-colors">
+                                    <img src="../assets/images/poster-muc-than-ki.png" alt="Mục Thần Ký" class="w-10 h-14 object-cover object-top rounded shrink-0">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Mục Thần Ký</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.0</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-[#06B6D4]/15 text-[#06B6D4] text-[10px] font-semibold">Huyền huyễn</span>
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <a href="chi-tiet.html" class="flex items-center gap-3 p-2.5 hover:bg-white/5 transition-colors">
+                                    <img src="../assets/images/poster-tru-tien.png" alt="Tru Tiên 3D" class="w-10 h-14 object-cover object-top rounded shrink-0">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Tru Tiên 3D</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 8.9</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-[#06B6D4]/15 text-[#06B6D4] text-[10px] font-semibold">Tiên hiệp</span>
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <a href="chi-tiet.html" class="flex items-center gap-3 p-2.5 hover:bg-white/5 transition-colors">
+                                    <img src="../assets/images/poster-dau-la-2.png" alt="Đấu La Đại Lục II" class="w-10 h-14 object-cover object-top rounded shrink-0">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Đấu La Đại Lục II</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 8.8</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-[#06B6D4]/15 text-[#06B6D4] text-[10px] font-semibold">Dị giới</span>
+                                        </div>
+                                    </div>
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Icon người dùng: bấm sang trang Đăng nhập / Hồ sơ -->
+                    <a href="dang-nhap.html" aria-label="Đăng nhập / Hồ sơ" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#172033] hover:bg-[#1E293B] border border-slate-700/70 hover:border-[#F59E0B]/60 flex items-center justify-center text-slate-200 hover:text-[#F59E0B] transition-colors shrink-0">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9zm0 2c-4.42 0-8 2.24-8 5v1a1 1 0 001 1h14a1 1 0 001-1v-1c0-2.76-3.58-5-8-5z" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- (C) Menu điều hướng chính (cuộn ngang trên điện thoại) -->
+                <nav aria-label="Điều hướng chính" class="w-full md:w-auto md:order-2 overflow-x-auto no-scrollbar border-t border-slate-800/70 md:border-t-0 pt-2 md:pt-0">
+                    <ul class="flex items-center gap-3.5 text-[13px] sm:gap-6 sm:text-sm lg:gap-8 whitespace-nowrap min-w-max md:justify-center">
+                        <li>
+                            <a href="../index.html" class="inline-block py-1.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-colors">
+                                Trang chủ
+                            </a>
+                        </li>
+                        <li>
+                            <a href="bang-xep-hang.html" class="inline-block py-1.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-colors">
+                                Bảng xếp hạng
+                            </a>
+                        </li>
+                        <li>
+                            <a href="the-loai.html" class="inline-block py-1.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent transition-colors">
+                                Thể loại
+                            </a>
+                        </li>
+                        <li>
+                            <!-- Trang đang mở: tô chữ vàng + gạch chân vàng -->
+                            <a href="chi-tiet.html" aria-current="page" class="inline-block py-1.5 font-semibold text-[#F59E0B] border-b-2 border-[#F59E0B]">
+                                Review chi tiết
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 bg-[#0B0F19]">
+
+        <!-- ==================== 2. GIỚI THIỆU PHIM (HERO CHI TIẾT) ==================== -->
+        <section class="relative overflow-hidden bg-[#0B0F19] border-b border-slate-800/80">
+
+            <!-- Hiệu ứng nền mờ lấy từ chính ảnh poster phim -->
+            <!-- opacity-15 blur-2xl scale-110: làm mờ nhẹ 15% và phóng to 110% để không lộ viền trắng khi blur -->
+            <!-- pointer-events-none: không chặn thao tác bấm chuột vào nút phía trước -->
+            <img src="../assets/images/poster-dau-pha.png" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-15 blur-2xl scale-110 pointer-events-none">
+            <!-- Lớp phủ tối gradient từ trên xuống để chữ phía trên luôn rõ nét -->
+            <div class="absolute inset-0 bg-gradient-to-b from-[#0B0F19]/80 via-[#0B0F19]/85 to-[#0B0F19]" aria-hidden="true"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+                <!-- Mobile xếp dọc (flex-col), tablet/máy tính xếp ngang (md:flex-row) -->
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-8 lg:gap-12">
+
+                    <!-- Cột trái: Ảnh Poster dọc tỷ lệ 3:4 -->
+                    <div class="w-60 sm:w-72 lg:w-[320px] aspect-[3/4] shrink-0 rounded-2xl overflow-hidden border border-slate-700/60 bg-slate-900 shadow-2xl shadow-black/60 mx-auto md:mx-0">
+                        <img src="../assets/images/poster-dau-pha.png" alt="Đấu Phá Thương Khung 3D" class="w-full h-full object-cover object-top">
+                    </div>
+
+                    <!-- Cột phải: Thông tin chính & cụm nút tương tác -->
+                    <div class="flex-1 min-w-0 w-full">
+                        <p class="text-xs font-bold uppercase tracking-wider text-[#06B6D4]">
+                            Đánh giá chuyên sâu • Huyền Giới 3D
+                        </p>
+
+                        <h1 class="font-display text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-tight text-white leading-[1.15] mt-2">
+                            Đấu Phá Thương Khung 3D
+                        </h1>
+
+                        <p class="mt-2.5 text-sm sm:text-base text-slate-300 font-medium">
+                            斗破苍穹 • Battle Through the Heavens
+                        </p>
+
+                        <!-- Khung điểm tổng kết biên tập -->
+                        <div class="inline-flex flex-wrap items-center gap-3 mt-5 px-5 py-3 rounded-xl bg-[#111827]/90 border border-[#F59E0B]/40">
+                            <span class="inline-flex items-center gap-2 text-2xl sm:text-3xl font-extrabold text-[#F59E0B]">
+                                <svg class="w-6 h-6 fill-[#F59E0B] shrink-0" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.367-2.446a1 1 0 00-1.175 0l-3.367 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
+                                </svg>
+                                <span>9.4/10</span>
+                            </span>
+                            <span class="text-xs sm:text-sm text-slate-300">Điểm tổng kết biên tập</span>
+                        </div>
+
+                        <!-- Hàng nhãn: thể loại, năm chiếu, trạng thái & thời lượng -->
+                        <div class="flex flex-wrap items-center gap-2.5 mt-5 text-xs sm:text-sm">
+                            <span class="px-3 py-1 rounded-full bg-[#06B6D4]/15 border border-[#06B6D4]/35 text-[#06B6D4] text-xs font-semibold">Huyền huyễn</span>
+                            <span class="text-slate-600 select-none" aria-hidden="true">•</span>
+                            <span class="font-medium text-slate-200">2026</span>
+                            <span class="text-slate-600 select-none" aria-hidden="true">•</span>
+                            <span class="font-semibold text-[#06B6D4]">Đang chiếu</span>
+                            <span class="text-slate-600 select-none" aria-hidden="true">•</span>
+                            <span class="text-slate-300">20 phút/tập</span>
+                        </div>
+
+                        <!-- Cụm nút tương tác (100% HTML + CSS thuần, KHÔNG JavaScript) -->
+                        <div class="flex flex-wrap items-start gap-3 mt-6">
+
+                            <!-- (1) Nút Lưu phim: mẹo Checkbox ẩn (peer sr-only) + 2 thẻ label cùng trỏ for="save-movie" -->
+                            <div class="shrink-0">
+                                <!-- Checkbox thật bị ẩn khỏi mắt nhưng vẫn lưu trạng thái tích / bỏ tích -->
+                                <input type="checkbox" id="save-movie" class="peer sr-only">
+
+                                <!-- Trạng thái CHƯA lưu (khi checkbox được tích -> peer-checked:hidden sẽ ẩn nút này) -->
+                                <label for="save-movie" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F59E0B] hover:bg-amber-400 border border-[#F59E0B] text-[#0B0F19] text-sm font-bold cursor-pointer select-none transition-colors peer-checked:hidden">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h7a2 2 0 012 2v14l-5.5-3.2L5 19V5z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v4m-2-2h4" />
+                                    </svg>
+                                    <span>Lưu vào danh sách xem</span>
+                                </label>
+
+                                <!-- Trạng thái ĐÃ lưu (mặc định hidden; khi checkbox được tích -> peer-checked:inline-flex sẽ hiện ra) -->
+                                <label for="save-movie" class="hidden items-center gap-2 px-5 py-2.5 rounded-lg bg-[#06B6D4]/15 hover:bg-[#06B6D4]/25 border border-[#06B6D4] text-[#06B6D4] text-sm font-bold cursor-pointer select-none transition-colors peer-checked:inline-flex">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-4-7 4V5z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 11l2 2 4-4" />
+                                    </svg>
+                                    <span>Đã lưu</span>
+                                </label>
+                            </div>
+
+                            <!-- (2) Nút Chia sẻ: dùng cặp thẻ HTML5 <details> / <summary> tự đóng mở không cần JS -->
+                            <details class="relative">
+                                <!-- list-none & [&::-webkit-details-marker]:hidden dùng để giấu hình tam giác mặc định -->
+                                <summary class="list-none [&::-webkit-details-marker]:hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#151C2C] hover:bg-[#1E273B] border border-slate-600/80 hover:border-slate-400 text-slate-100 text-sm font-semibold cursor-pointer select-none transition-colors">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="18" cy="5" r="2.5" />
+                                        <circle cx="6" cy="12" r="2.5" />
+                                        <circle cx="18" cy="19" r="2.5" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" />
+                                    </svg>
+                                    <span>Chia sẻ</span>
+                                </summary>
+
+                                <!-- Khung đường dẫn hiện ra khi bấm nút Chia sẻ -->
+                                <div class="mt-2.5 sm:absolute sm:left-0 sm:top-full sm:z-20 w-72 sm:w-80 p-3 rounded-xl bg-[#151C2C] border border-slate-700/90 shadow-xl shadow-black/50">
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Liên kết trang đánh giá</p>
+                                    <!-- readonly: chỉ cho bôi đen copy, không sửa nhầm; select-all: bấm vào tự bôi đen hết -->
+                                    <input type="text" readonly value="pages/chi-tiet.html" aria-label="Liên kết trang đánh giá" class="w-full px-3 py-2 rounded-lg bg-[#0B0F19] border border-slate-700 text-xs text-slate-200 select-all focus:outline-none focus:border-[#06B6D4]">
+                                    <p class="text-[11px] text-slate-400 mt-1.5">Chọn liên kết và nhấn Ctrl+C để sao chép.</p>
+                                </div>
+                            </details>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. NỘI DUNG REVIEW & BẢNG CHẤM ĐIỂM ==================== -->
+        <section class="py-10 sm:py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Lưới 12 cột trên máy tính: cột trái chiếm 8 phần (nội dung review), cột phải 4 phần (bảng điểm) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <!-- CỘT TRÁI (8/12): Tóm tắt & Đánh giá chi tiết -->
+                    <div class="lg:col-span-8 flex flex-col gap-10">
+
+                        <!-- Khối Tóm tắt cốt truyện -->
+                        <article class="bg-[#111827]/90 border border-slate-800/90 rounded-2xl p-6 sm:p-7">
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Tóm tắt cốt truyện</h2>
+                            <div class="mt-4 space-y-4 text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+                                <p>
+                                    Tại Đấu Khí Đại Lục — nơi thực lực quyết định tất cả, Tiêu Viêm từng là thiếu niên thiên tài của Tiêu gia nhưng bỗng chốc đánh mất toàn bộ đấu khí, trở thành trò cười cho người đời và chịu nỗi nhục bị từ hôn ngay trước mặt gia tộc.
+                                </p>
+                                <p>
+                                    Biến cố ấy mở ra bước ngoặt khi Tiêu Viêm đánh thức linh hồn Dược Lão ẩn trong chiếc nhẫn đen, từ đó từng bước tu luyện lại từ đầu, rèn luyện luyện dược thuật và lên đường thu phục những ngọn Dị Hỏa huyền thoại để đòi lại tôn nghiêm cho bản thân và gia tộc.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- Khối Đánh giá chi tiết: Điểm mạnh / Điểm trừ / Kết luận -->
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-5">
+                                Đánh giá chi tiết — Phim này có đáng xem không?
+                            </h2>
+
+                            <!-- 2 cột ngang trên màn sm: trở lên -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                                <!-- Hộp Điểm mạnh (viền xanh cyan) -->
+                                <div class="bg-[#0B1722]/90 border border-[#06B6D4]/45 rounded-2xl p-5 sm:p-6">
+                                    <h3 class="flex items-center gap-2 text-base font-bold text-[#06B6D4] mb-4">
+                                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                        <span>Điểm mạnh</span>
+                                    </h3>
+                                    <ul class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-4 h-4 text-[#06B6D4] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            <span>Kỹ xảo chiến đấu 3D mượt mà, hiệu ứng va chạm Dị Hỏa và đấu kỹ bùng nổ cực kỳ mãn nhãn.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-4 h-4 text-[#06B6D4] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            <span>Nhạc nền hào hùng, đẩy cảm xúc cao trào rất tốt ở các trường đoạn quyết chiến lớn.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-4 h-4 text-[#06B6D4] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            <span>Nhân vật có chiều sâu, cả tuyến chính lẫn phản diện đều có động cơ và dấu ấn riêng.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- [TIẾP TỤC TỪ ĐÂY SAU KHI BẠN GỬI PHẦN 2: Hộp Điểm trừ / Lưu ý → hết </html>] -->
+
+                                <!-- Hộp Điểm trừ / Lưu ý (viền vàng cam) -->
+                                <div class="bg-[#1B1712]/90 border border-[#F59E0B]/40 rounded-2xl p-5 sm:p-6">
+                                    <h3 class="flex items-center gap-2 text-base font-bold text-[#F59E0B] mb-4">
+                                        <!-- Icon tam giác cảnh báo -->
+                                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                                        </svg>
+                                        <span>Điểm trừ / Lưu ý</span>
+                                    </h3>
+                                    <ul class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                                <circle cx="12" cy="12" r="9" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01" />
+                                            </svg>
+                                            <span>Nhịp phim phần đầu hơi chậm để thiết lập bối cảnh gia tộc và hệ thống tu luyện.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <svg class="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                                <circle cx="12" cy="12" r="9" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01" />
+                                            </svg>
+                                            <span>Cần kiên nhẫn qua 10 tập đầu trước khi đồ họa được nâng cấp rõ rệt ở các phần đặc biệt.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                            </div> <!-- Hết lưới 2 cột Điểm mạnh / Điểm trừ -->
+
+                            <!-- Hộp Kết luận cho người mới -->
+                            <div class="mt-6 bg-[#1C170E]/90 border border-[#F59E0B]/45 rounded-2xl p-5 sm:p-6 flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-[#F59E0B]/15 border border-[#F59E0B]/40 flex items-center justify-center text-[#F59E0B] shrink-0">
+                                    <!-- Icon huy chương -->
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="12" cy="9" r="5" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 14L7 21l5-2.5L17 21l-1.5-7" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#F59E0B]">Kết luận cho người mới</p>
+                                    <p class="mt-1 text-sm sm:text-base font-bold text-white leading-relaxed">
+                                        Độ đáng xem: RẤT NÊN XEM nếu bạn thích thể loại nhân vật chính trưởng thành từ hai bàn tay trắng.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> <!-- Hết cột trái (8/12) -->
+
+                    <!-- CỘT PHẢI (4/12): Bảng chấm điểm chi tiết -->
+                    <!-- lg:sticky lg:top-24: trên máy tính bảng điểm dính trượt theo màn hình, chừa 96px dưới header -->
+                    <aside class="lg:col-span-4 lg:sticky lg:top-24">
+                        <div class="bg-[#111827]/90 border border-slate-800/90 rounded-2xl p-6 sm:p-7">
+
+                            <!-- Tiêu đề bảng điểm & điểm tổng -->
+                            <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-800/90">
+                                <h2 class="text-lg font-extrabold text-white">Bảng chấm điểm chi tiết</h2>
+                                <span class="inline-flex items-center gap-1 text-sm font-extrabold text-[#F59E0B] shrink-0">
+                                    <svg class="w-4 h-4 fill-[#F59E0B]" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.367-2.446a1 1 0 00-1.175 0l-3.367 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
+                                    </svg>
+                                    <span>9.4</span>
+                                </span>
+                            </div>
+
+                            <!-- 4 thanh điểm (vẽ bằng 2 thẻ div lồng nhau, không cần JS hay thư viện biểu đồ) -->
+                            <div class="mt-5 space-y-5">
+
+                                <!-- Tiêu chí 1: Cốt truyện (9.0/10 = rộng 90%) -->
+                                <div>
+                                    <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+                                        <span class="text-slate-300 font-medium">Cốt truyện</span>
+                                        <span class="text-[#F59E0B] font-bold">9.0/10</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-[#F59E0B] rounded-full w-[90%]"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Tiêu chí 2: Kỹ xảo / Đồ họa 3D (9.8/10 = rộng 98%, tô nổi màu xanh cyan) -->
+                                <div>
+                                    <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+                                        <span class="text-slate-300 font-medium">Kỹ xảo / Đồ họa 3D</span>
+                                        <span class="text-[#06B6D4] font-bold">9.8/10</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-[#06B6D4] rounded-full w-[98%]"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Tiêu chí 3: Âm thanh / Nhạc phim (9.2/10 = rộng 92%) -->
+                                <div>
+                                    <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+                                        <span class="text-slate-300 font-medium">Âm thanh / Nhạc phim</span>
+                                        <span class="text-[#F59E0B] font-bold">9.2/10</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-[#F59E0B] rounded-full w-[92%]"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Tiêu chí 4: Xây dựng nhân vật (9.1/10 = rộng 91%) -->
+                                <div>
+                                    <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+                                        <span class="text-slate-300 font-medium">Xây dựng nhân vật</span>
+                                        <span class="text-[#F59E0B] font-bold">9.1/10</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-[#F59E0B] rounded-full w-[91%]"></div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 5. FOOTER: CHÂN TRANG ==================== -->
+    <footer class="border-t border-slate-800/80 bg-[#0B0F19]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+            <div class="max-w-sm">
+                <a href="../index.html" class="inline-flex items-center gap-2.5 group">
+                    <img src="../assets/images/logo.png" alt="Logo Huyền Giới 3D" class="w-9 h-9 sm:w-10 sm:h-10 object-contain transition-transform duration-300 group-hover:scale-105">
+                    <span class="font-display text-base sm:text-lg font-bold tracking-wide text-[#F59E0B] uppercase">Huyền Giới 3D</span>
+                </a>
+                <p class="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                    Không gian kết nối cộng đồng yêu thích hoạt hình 3D Trung Quốc: cập nhật lịch chiếu, phân tích kỹ xảo và đánh giá khách quan từng siêu phẩm.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

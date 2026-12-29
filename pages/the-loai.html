@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thể loại — Huyền Giới 3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" type="image/png" href="../assets/images/logo.png">
+</head>
+<body class="hg-body antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== 1. HEADER ==================== -->
+    <header class="hg-header">
+        <div class="hg-wrap">
+            <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2.5 sm:gap-x-6 gap-y-2 py-2.5 sm:py-3 md:h-[72px] md:py-0">
+                <a href="../index.html" class="flex items-center gap-2 sm:gap-2.5 shrink-0 group">
+                    <img src="../assets/images/logo.png" alt="Logo Huyền Giới 3D" class="hg-logo-img sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105">
+                    <span class="font-display hg-logo-text text-sm sm:text-lg uppercase whitespace-nowrap">
+                        Huyền Giới 3D
+                    </span>
+                </a>
+
+                <div class="flex items-center justify-end gap-2 sm:gap-3 flex-1 min-w-0 md:flex-initial md:order-3">
+                    <div class="search-box relative flex-1 min-w-0 md:flex-initial">
+                        <form action="the-loai.html" method="get" class="relative flex items-center">
+                            <input type="text" name="q" autocomplete="off" placeholder="Tìm phim, thể loại..." aria-label="Tìm phim, thể loại" class="hg-search-input sm:w-52 lg:w-60 sm:h-10">
+                            <button type="submit" aria-label="Tìm kiếm" class="absolute right-2.5 text-slate-300 hover:text-[#06B6D4] transition-colors p-0.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+                                </svg>
+                            </button>
+                        </form>
+
+                        <div class="search-dropdown hg-search-panel">
+                            <div class="hg-search-list">
+                                <a href="chi-tiet.html" class="hg-search-item">
+                                    <img src="../assets/images/poster-pham-nhan.png" alt="Phàm Nhân Tu Tiên 3D" class="hg-search-thumb">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Phàm Nhân Tu Tiên 3D</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.6</span>
+                                            <span class="hg-badge-cyan">Tiên hiệp</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="chi-tiet.html" class="hg-search-item">
+                                    <img src="../assets/images/poster-tien-nghich.png" alt="Tiên Nghịch 3D" class="hg-search-thumb">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Tiên Nghịch 3D</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.5</span>
+                                            <span class="hg-badge-cyan">Tiên hiệp</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="chi-tiet.html" class="hg-search-item">
+                                    <img src="../assets/images/poster-dau-pha.png" alt="Đấu Phá Thương Khung" class="hg-search-thumb">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Đấu Phá Thương Khung</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.4</span>
+                                            <span class="hg-badge-cyan">Huyền huyễn</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="chi-tiet.html" class="hg-search-item">
+                                    <img src="../assets/images/banner-thuong-nguyen-do.png" alt="Thương Nguyên Đồ" class="hg-search-thumb">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Thương Nguyên Đồ</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.4</span>
+                                            <span class="hg-badge-cyan">Huyền huyễn</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="chi-tiet.html" class="hg-search-item">
+                                    <img src="../assets/images/poster-thon-phe.png" alt="Thôn Phệ Tinh Không" class="hg-search-thumb">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Thôn Phệ Tinh Không</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.3</span>
+                                            <span class="hg-badge-cyan">Khoa huyễn</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="chi-tiet.html" class="hg-search-item">
+                                    <img src="../assets/images/poster-the-gioi-hoan-my.png" alt="Thế Giới Hoàn Mỹ" class="hg-search-thumb">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Thế Giới Hoàn Mỹ</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.2</span>
+                                            <span class="hg-badge-cyan">Cổ đại</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="chi-tiet.html" class="hg-search-item">
+                                    <img src="../assets/images/banner-kiem-lai.png" alt="Kiếm Lai 3D" class="hg-search-thumb">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Kiếm Lai 3D</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.1</span>
+                                            <span class="hg-badge-cyan">Kiếm hiệp</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="chi-tiet.html" class="hg-search-item">
+                                    <img src="../assets/images/poster-muc-than-ki.png" alt="Mục Thần Ký" class="hg-search-thumb">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Mục Thần Ký</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 9.0</span>
+                                            <span class="hg-badge-cyan">Huyền huyễn</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="chi-tiet.html" class="hg-search-item">
+                                    <img src="../assets/images/poster-tru-tien.png" alt="Tru Tiên 3D" class="hg-search-thumb">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Tru Tiên 3D</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 8.9</span>
+                                            <span class="hg-badge-cyan">Tiên hiệp</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="chi-tiet.html" class="hg-search-item">
+                                    <img src="../assets/images/poster-dau-la-2.png" alt="Đấu La Đại Lục II" class="hg-search-thumb">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs sm:text-sm font-semibold text-white truncate">Đấu La Đại Lục II</p>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span class="text-xs font-bold text-[#F59E0B]">★ 8.8</span>
+                                            <span class="hg-badge-cyan">Dị giới</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="dang-nhap.html" aria-label="Đăng nhập / Hồ sơ" class="hg-user-btn sm:w-10 sm:h-10 shrink-0 hover:bg-[#1E293B] hover:border-[#F59E0B]/60 hover:text-[#F59E0B] transition-colors">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9zm0 2c-4.42 0-8 2.24-8 5v1a1 1 0 001 1h14a1 1 0 001-1v-1c0-2.76-3.58-5-8-5z" />
+                        </svg>
+                    </a>
+                </div>
+
+                <nav aria-label="Điều hướng chính" class="w-full md:w-auto md:order-2 overflow-x-auto no-scrollbar border-t border-slate-800/70 md:border-t-0 pt-2 md:pt-0">
+                    <ul class="flex items-center gap-3.5 text-[13px] sm:gap-6 sm:text-sm lg:gap-8 whitespace-nowrap min-w-max md:justify-center">
+                        <li><a href="../index.html" class="hg-nav-link transition-colors">Trang chủ</a></li>
+                        <li><a href="bang-xep-hang.html" class="hg-nav-link transition-colors">Bảng xếp hạng</a></li>
+                        <li><a href="the-loai.html" aria-current="page" class="hg-nav-link is-active">Thể loại</a></li>
+                        <li><a href="chi-tiet.html" class="hg-nav-link transition-colors">Review chi tiết</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+
+        <!-- ==================== 2. TIÊU ĐỀ & 9 NÚT THỂ LOẠI ==================== -->
+        <section class="pt-10 pb-6 sm:pt-12 sm:pb-7">
+            <div class="hg-wrap">
+                <h1 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-tight">
+                    Khám phá Donghua 3D theo Thể loại
+                </h1>
+                <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl">
+                    Chọn thế giới bạn muốn bước vào — từ tu tiên kinh điển, huyền huyễn rực lửa đến quyền mưu cổ trang sâu sắc.
+                </p>
+
+                <nav aria-label="Danh mục thể loại" class="mt-7">
+                    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                        <a href="#tat-ca" class="hg-cat-btn">Tất cả</a>
+                        <a href="#tien-hiep" class="hg-cat-btn is-active shadow-[0_0_16px_-6px_rgba(6,182,212,0.5)]">Tiên hiệp</a>
+                        <a href="#huyen-huyen" class="hg-cat-btn">Huyền huyễn</a>
+                        <a href="#kiem-hiep" class="hg-cat-btn">Kiếm hiệp</a>
+                        <a href="#xuyen-khong" class="hg-cat-btn">Xuyên không</a>
+                        <a href="#he-thong" class="hg-cat-btn">Hệ thống</a>
+                        <a href="#tat-ca" class="hg-cat-btn">Đô thị</a>
+                        <a href="#co-trang" class="hg-cat-btn">Cổ trang / Quyền mưu</a>
+                        <a href="#tat-ca" class="hg-cat-btn">Hài hước</a>
+                    </div>
+                </nav>
+            </div>
+        </section>
+
+        <!-- ==================== 3. THANH BỘ LỌC 3 Ô CHỌN ==================== -->
+        <section class="py-4">
+            <div class="hg-wrap">
+                <div class="hg-filter-bar">
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <label class="inline-flex items-center gap-2.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">Trạng thái</span>
+                            <select name="trang-thai" aria-label="Lọc theo trạng thái" class="hg-select">
+                                <option value="tat-ca" selected>Tất cả</option>
+                                <option value="dang-chieu">Đang chiếu</option>
+                                <option value="da-hoan-thanh">Đã hoàn thành</option>
+                            </select>
+                        </label>
+                        <label class="inline-flex items-center gap-2.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">Năm phát hành</span>
+                            <select name="nam-phat-hanh" aria-label="Lọc theo năm phát hành" class="hg-select">
+                                <option value="2026" selected>2026</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                                <option value="tat-ca">Tất cả</option>
+                            </select>
+                        </label>
+                        <label class="inline-flex items-center gap-2.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">Sắp xếp theo</span>
+                            <select name="sap-xep" aria-label="Sắp xếp theo" class="hg-select">
+                                <option value="diem-cao" selected>Điểm cao nhất</option>
+                                <option value="moi-nhat">Mới cập nhật</option>
+                                <option value="nhieu-tap">Nhiều tập nhất</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-400 whitespace-nowrap">
+                        <span class="font-semibold text-slate-200">8</span> bộ phim nổi bật
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. DANH SÁCH 8 THẺ PHIM ==================== -->
+        <section id="tat-ca" class="scroll-mt-24 pt-4 pb-14 sm:pt-6 sm:pb-16">
+            <div class="hg-wrap">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <a id="tien-hiep" href="chi-tiet.html" class="movie-card hg-cat-card">
+                        <div class="hg-poster-wrap">
+                            <img src="../assets/images/poster-pham-nhan.png" alt="Phàm Nhân Tu Tiên 3D" class="movie-card-img">
+                            <span class="hg-score-pill">★ 9.6/10</span>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h2 class="movie-card-title text-base font-bold text-white leading-snug">Phàm Nhân Tu Tiên 3D</h2>
+                            <p class="mt-1 text-xs text-slate-400">Tập 132 • Đang chiếu</p>
+                            <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                                <span class="hg-badge-cyan">Tiên hiệp</span>
+                                <span class="hg-tag-muted">Huyền huyễn</span>
+                            </div>
+                            <p class="mt-3 text-xs text-slate-400 leading-relaxed line-clamp-2">
+                                “Kỹ xảo mãn nhãn, chuyển động võ thuật thực tế và cốt truyện cuốn từ tập đầu tiên.”
+                            </p>
+                        </div>
+                    </a>
+
+                    <a id="kiem-hiep" href="chi-tiet.html" class="movie-card hg-cat-card">
+                        <div class="hg-poster-wrap">
+                            <img src="../assets/images/poster-tien-nghich.png" alt="Tiên Nghịch 3D" class="movie-card-img">
+                            <span class="hg-score-pill">★ 9.5/10</span>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h2 class="movie-card-title text-base font-bold text-white leading-snug">Tiên Nghịch 3D</h2>
+                            <p class="mt-1 text-xs text-slate-400">Tập 76 • Đang chiếu</p>
+                            <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                                <span class="hg-badge-cyan">Tiên hiệp</span>
+                                <span class="hg-tag-muted">Kiếm hiệp</span>
+                            </div>
+                            <p class="mt-3 text-xs text-slate-400 leading-relaxed line-clamp-2">
+                                “Nhịp phim dồn dập, nhân vật chính quyết đoán và không khí tu chân tàn khốc đầy lôi cuốn.”
+                            </p>
+                        </div>
+                    </a>
+
+                    <a id="huyen-huyen" href="chi-tiet.html" class="movie-card hg-cat-card">
+                        <div class="hg-poster-wrap">
+                            <img src="../assets/images/poster-dau-pha.png" alt="Đấu Phá Thương Khung" class="movie-card-img">
+                            <span class="hg-score-pill">★ 9.4/10</span>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h2 class="movie-card-title text-base font-bold text-white leading-snug">Đấu Phá Thương Khung</h2>
+                            <p class="mt-1 text-xs text-slate-400">Tập 120 • Đang chiếu</p>
+                            <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                                <span class="hg-badge-cyan">Tiên hiệp</span>
+                                <span class="hg-tag-muted">Huyền huyễn</span>
+                            </div>
+                            <p class="mt-3 text-xs text-slate-400 leading-relaxed line-clamp-2">
+                                “Những màn đấu kỹ rực lửa và cao trào giải cứu gia tộc cực kỳ bùng nổ.”
+                            </p>
+                        </div>
+                    </a>
+
+                    <a id="he-thong" href="chi-tiet.html" class="movie-card hg-cat-card">
+                        <div class="hg-poster-wrap">
+                            <img src="../assets/images/poster-thon-phe.png" alt="Thôn Phệ Tinh Không" class="movie-card-img">
+                            <span class="hg-score-pill">★ 9.3/10</span>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h2 class="movie-card-title text-base font-bold text-white leading-snug">Thôn Phệ Tinh Không</h2>
+                            <p class="mt-1 text-xs text-slate-400">Tập 152 • Đang chiếu</p>
+                            <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                                <span class="hg-badge-cyan">Tiên hiệp</span>
+                                <span class="hg-tag-muted">Hệ thống</span>
+                            </div>
+                            <p class="mt-3 text-xs text-slate-400 leading-relaxed line-clamp-2">
+                                “Kết hợp độc đáo giữa tu luyện cổ phong và bối cảnh chiến trường vũ trụ.”
+                            </p>
+                        </div>
+                    </a>
+
+                    <a id="co-trang" href="chi-tiet.html" class="movie-card hg-cat-card">
+                        <div class="hg-poster-wrap">
+                            <img src="../assets/images/poster-the-gioi-hoan-my.png" alt="Thế Giới Hoàn Mỹ" class="movie-card-img">
+                            <span class="hg-score-pill">★ 9.2/10</span>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h2 class="movie-card-title text-base font-bold text-white leading-snug">Thế Giới Hoàn Mỹ</h2>
+                            <p class="mt-1 text-xs text-slate-400">Tập 192 • Đang chiếu</p>
+                            <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                                <span class="hg-badge-cyan">Tiên hiệp</span>
+                                <span class="hg-tag-muted">Cổ trang</span>
+                            </div>
+                            <p class="mt-3 text-xs text-slate-400 leading-relaxed line-clamp-2">
+                                “Thế giới thượng cổ hùng vĩ, nhịp chiến đấu nhanh và đầy khí phách.”
+                            </p>
+                        </div>
+                    </a>
+
+                    <a href="chi-tiet.html" class="movie-card hg-cat-card">
+                        <div class="hg-poster-wrap">
+                            <img src="../assets/images/poster-muc-than-ki.png" alt="Mục Thần Ký" class="movie-card-img">
+                            <span class="hg-score-pill">★ 9.0/10</span>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h2 class="movie-card-title text-base font-bold text-white leading-snug">Mục Thần Ký</h2>
+                            <p class="mt-1 text-xs text-slate-400">Tập 28 • Đang chiếu</p>
+                            <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                                <span class="hg-badge-cyan">Tiên hiệp</span>
+                                <span class="hg-tag-muted">Huyền huyễn</span>
+                            </div>
+                            <p class="mt-3 text-xs text-slate-400 leading-relaxed line-clamp-2">
+                                “Mỹ thuật kỳ ảo đậm chất thần thoại, dẫn dắt người xem từ bí ẩn này sang bí ẩn khác.”
+                            </p>
+                        </div>
+                    </a>
+
+                    <a href="chi-tiet.html" class="movie-card hg-cat-card">
+                        <div class="hg-poster-wrap">
+                            <img src="../assets/images/poster-tru-tien.png" alt="Tru Tiên 3D" class="movie-card-img">
+                            <span class="hg-score-pill">★ 8.9/10</span>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h2 class="movie-card-title text-base font-bold text-white leading-snug">Tru Tiên 3D</h2>
+                            <p class="mt-1 text-xs text-slate-400">Tập 52 • Đã hoàn thành</p>
+                            <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                                <span class="hg-badge-cyan">Tiên hiệp</span>
+                                <span class="hg-tag-muted">Cổ trang</span>
+                            </div>
+                            <p class="mt-3 text-xs text-slate-400 leading-relaxed line-clamp-2">
+                                “Cảm xúc sâu lắng, tôn trọng nguyên tác và tạo hình nhân vật đầy chất thơ.”
+                            </p>
+                        </div>
+                    </a>
+
+                    <a id="xuyen-khong" href="chi-tiet.html" class="movie-card hg-cat-card">
+                        <div class="hg-poster-wrap">
+                            <img src="../assets/images/poster-dau-la-2.png" alt="Đấu La Đại Lục II" class="movie-card-img">
+                            <span class="hg-score-pill">★ 8.8/10</span>
+                        </div>
+                        <div class="p-4 flex flex-col flex-1">
+                            <h2 class="movie-card-title text-base font-bold text-white leading-snug">Đấu La Đại Lục II</h2>
+                            <p class="mt-1 text-xs text-slate-400">Tập 84 • Đang chiếu</p>
+                            <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                                <span class="hg-badge-cyan">Tiên hiệp</span>
+                                <span class="hg-tag-muted">Xuyên không</span>
+                            </div>
+                            <p class="mt-3 text-xs text-slate-400 leading-relaxed line-clamp-2">
+                                “Hệ thống hồn hoàn nâng cấp mượt mà, phù hợp cho khán giả thích đồng đội chiến đấu.”
+                            </p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 5. FOOTER ==================== -->
+    <footer class="hg-footer">
+        <div class="hg-wrap py-10 sm:py-12">
+            <div class="max-w-sm">
+                <a href="../index.html" class="inline-flex items-center gap-2.5 group">
+                    <img src="../assets/images/logo.png" alt="Logo Huyền Giới 3D" class="hg-logo-img sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105">
+                    <span class="font-display hg-logo-text text-base sm:text-lg uppercase">Huyền Giới 3D</span>
+                </a>
+                <p class="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                    Không gian kết nối cộng đồng yêu thích hoạt hình 3D Trung Quốc: cập nhật lịch chiếu, phân tích kỹ xảo và đánh giá khách quan từng siêu phẩm.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
