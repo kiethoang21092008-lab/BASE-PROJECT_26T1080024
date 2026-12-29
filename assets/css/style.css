@@ -521,3 +521,52 @@
   color: var(--gold);
   font-weight: bold;
 }
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .hg-rank-row {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .hg-rank-row > div {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+
+  .hg-rank-row > :first-child,
+  .hg-rank-row > .hg-rank-thumb {
+    flex: 0 0 auto;
+  }
+
+  .hg-tag-muted,
+  .hg-review-btn {
+    white-space: nowrap;
+  }
+  .hg-podium-card--silver,
+  .hg-podium-card--bronze,
+  .hg-podium-card--gold {
+    height: 380px;
+  }
+
+  .hg-home-hero {
+    height: auto;
+    padding: 36px 0;
+  }
+
+  .hg-spotlight-section {
+    padding: 24px 16px;
+  }
+
+  .hg-filter-bar {
+    flex-wrap: wrap;
+  }
+
+  .hg-search-panel {
+    width: 100%;
+  }
+}
