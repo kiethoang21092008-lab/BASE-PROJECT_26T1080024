@@ -522,51 +522,92 @@
   font-weight: bold;
 }
 @media (max-width: 768px) {
+  html,
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  main,
+  section,
+  footer,
+  .hg-login-main {
+    overflow-x: clip;
+  }
+
+  .hg-wrap {
+    width: 100%;
+    padding-inline: 12px;
+  }
+
+  /* 1. Bảng xếp hạng: chống tràn ngang & xuống dòng gọn */
+  .hg-rank-list {
+    overflow: hidden;
+    max-width: 100%;
   }
 
   .hg-rank-row {
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    padding: 12px;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 12px !important;
+    max-width: 100% !important;
+  }
+
+  .hg-rank-row > * {
+    max-width: 100% !important;
+    min-width: 0 !important;
   }
 
   .hg-rank-row > div {
-    flex: 1 1 180px;
-    min-width: 0;
+    flex: 1 1 140px !important;
   }
 
   .hg-rank-row > :first-child,
   .hg-rank-row > .hg-rank-thumb {
-    flex: 0 0 auto;
+    flex: 0 0 auto !important;
+  }
+
+  .hg-rank-row div:has(> span) {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
   }
 
   .hg-tag-muted,
   .hg-review-btn {
-    white-space: nowrap;
+    white-space: nowrap !important;
   }
+
+  .hg-review-btn {
+    flex: 0 0 auto !important;
+  }
+
+  /* 2. Các khu vực khác không đẩy tràn màn hình */
   .hg-podium-card--silver,
   .hg-podium-card--bronze,
   .hg-podium-card--gold {
-    height: 380px;
+    height: 380px !important;
   }
 
   .hg-home-hero {
-    height: auto;
-    padding: 36px 0;
+    height: auto !important;
+    padding: 36px 0 !important;
+    overflow: hidden !important;
   }
 
   .hg-spotlight-section {
-    padding: 24px 16px;
+    padding: 24px 16px !important;
   }
 
   .hg-filter-bar {
-    flex-wrap: wrap;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
   }
 
   .hg-search-panel {
-    width: 100%;
+    width: calc(100vw - 24px) !important;
+    max-width: 288px !important;
+    right: 0 !important;
+    left: auto !important;
   }
 }
